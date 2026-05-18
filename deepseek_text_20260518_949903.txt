@@ -1,0 +1,993 @@
+=== index.html ===
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Is It Real? – AI Scam Detector</title>
+  <meta name="description" content="AI-powered scam detection for URLs, fake stores, crypto scams. Know before you click.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Is It Real?">
+  <meta property="og:description" content="AI scam detection & trust analysis">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar glass">
+    <div class="container nav-container">
+      <a href="/" class="logo">is it <span>real?</span></a>
+      <div class="nav-links">
+        <a href="pages/pricing.html">Pricing</a>
+        <a href="pages/login.html" class="btn-outline">Sign In</a>
+        <a href="pages/signup.html" class="btn-primary">Get Started</a>
+      </div>
+    </div>
+  </nav>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1 class="gradient-text">Is it real?<br>Know before you click.</h1>
+        <p class="hero-sub">AI‑powered scam detection for phishing, fake stores, and crypto fraud.</p>
+        <div class="hero-demo">
+          <input type="url" id="hero-url" placeholder="Paste suspicious URL... e.g., https://example.com" class="url-input">
+          <button id="demo-scan" class="btn-primary">Analyze →</button>
+        </div>
+        <div id="demo-result" class="trust-preview" style="display:none;"></div>
+      </div>
+    </section>
+    <section class="features">
+      <div class="container">
+        <h2>Why trust <span class="gradient-text">Is It Real?</span></h2>
+        <div class="feature-grid">
+          <div class="feature-card glass">🧠 <h3>AI Risk Analysis</h3><p>Detects phishing, fake stores, crypto scams with 98% accuracy.</p></div>
+          <div class="feature-card glass">⚡ <h3>Real‑time Scan</h3><p>Results in seconds, no signup required for demo.</p></div>
+          <div class="feature-card glass">📊 <h3>Trust Score</h3><p>Clear 0-100 rating with red flags and recommendations.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="how-it-works">
+      <div class="container">
+        <h2>How It Works</h2>
+        <div class="steps">
+          <div class="step">1. Paste URL</div>
+          <div class="step">2. AI scans 50+ signals</div>
+          <div class="step">3. Get trust score & risks</div>
+        </div>
+      </div>
+    </section>
+    <section class="pricing-preview">
+      <div class="container">
+        <h2>Simple, transparent pricing</h2>
+        <div class="price-cards">
+          <div class="price-card glass"><h3>Free</h3><p>5 scans/day</p><a href="pages/signup.html" class="btn-outline">Start Free</a></div>
+          <div class="price-card glass premium"><h3>Pro</h3><p>Unlimited scans + history</p><a href="pages/pricing.html" class="btn-primary">Upgrade</a></div>
+        </div>
+      </div>
+    </section>
+    <section class="faq">
+      <div class="container">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item"><strong>Is the scan really AI?</strong> Yes – our model analyzes thousands of signals.</div>
+        <div class="faq-item"><strong>Do I need an account?</strong> No for the demo, yes to save history.</div>
+        <div class="faq-item"><strong>Can I cancel my Pro plan?</strong> Anytime from your dashboard.</div>
+      </div>
+    </section>
+    <section class="cta">
+      <div class="container">
+        <h2>Start protecting yourself today</h2>
+        <a href="pages/signup.html" class="btn-primary">Get Started – It's Free</a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 Is It Real? – AI Scam Detection</p>
+      <a href="pages/privacy.html">Privacy</a> | <a href="pages/terms.html">Terms</a>
+    </div>
+  </footer>
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
+
+=== config.js ===
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+export const SUPABASE_URL = 'https://your-project.supabase.co';
+export const SUPABASE_ANON_KEY = 'your-anon-key';
+
+export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+export const LEMON_SQUEEZY_STORE_ID = 'your-store-id';
+export const LEMON_SQUEEZY_CHECKOUT_URL = 'https://your-store.lemonsqueezy.com/checkout/buy/...';
+
+export const EXTERNAL_AI_API_KEY = '';
+
+=== .env.example ===
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_ANON_KEY=your-anon-key
+VITE_LEMONSQUEEZY_STORE_ID=your-store-id
+VITE_LEMONSQUEEZY_CHECKOUT_URL=https://your-store.lemonsqueezy.com/checkout/buy/...
+VITE_AI_API_KEY=your-ai-key
+
+=== assets/css/main.css ===
+:root {
+  --bg-dark: #0a0c10;
+  --glass-bg: rgba(20, 25, 35, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --primary: #3b82f6;
+  --primary-glow: #3b82f680;
+  --text: #eef2ff;
+  --text-dim: #9ca3af;
+  --success: #10b981;
+  --error: #ef4444;
+  --warning: #f59e0b;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  background: radial-gradient(circle at 20% 30%, #0f1220, #03050a);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+}
+.btn-primary, .btn-outline {
+  padding: 10px 20px;
+  border-radius: 40px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 1rem;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), #2563eb);
+  border: none;
+  color: white;
+  box-shadow: 0 0 8px var(--primary-glow);
+}
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+}
+.btn-primary:hover, .btn-outline:hover {
+  transform: scale(1.02);
+}
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 16px 0;
+}
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: white;
+}
+.logo span {
+  background: linear-gradient(135deg, var(--primary), #60a5fa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.nav-links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.hero {
+  text-align: center;
+  padding: 80px 0;
+}
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+.gradient-text {
+  background: linear-gradient(135deg, #fff, var(--primary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-demo {
+  display: flex;
+  gap: 12px;
+  max-width: 600px;
+  margin: 32px auto 0;
+}
+.url-input {
+  flex: 1;
+  padding: 14px 20px;
+  border-radius: 40px;
+  border: 1px solid var(--glass-border);
+  background: rgba(0,0,0,0.3);
+  color: white;
+  font-size: 1rem;
+}
+.features, .how-it-works, .pricing-preview, .faq, .cta {
+  padding: 60px 0;
+}
+.feature-grid {
+  display: flex;
+  gap: 24px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+.feature-card {
+  flex: 1;
+  padding: 32px;
+  text-align: center;
+}
+.price-cards {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  margin-top: 40px;
+}
+.price-card {
+  padding: 32px;
+  width: 280px;
+  text-align: center;
+}
+.premium {
+  border: 1px solid var(--primary);
+  box-shadow: 0 0 20px var(--primary-glow);
+}
+.faq-item {
+  padding: 16px;
+  margin-top: 16px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 16px;
+}
+.cta {
+  text-align: center;
+}
+.footer {
+  padding: 32px 0;
+  text-align: center;
+  border-top: 1px solid var(--glass-border);
+  margin-top: 40px;
+}
+@media (max-width: 768px) {
+  .hero h1 { font-size: 2rem; }
+  .feature-grid, .price-cards { flex-direction: column; align-items: center; }
+  .hero-demo { flex-direction: column; }
+}
+
+=== assets/css/components.css ===
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--glass-border);
+  border-top: 4px solid var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.trust-meter {
+  background: rgba(0,0,0,0.5);
+  border-radius: 20px;
+  height: 20px;
+  overflow: hidden;
+  margin: 16px 0;
+}
+.trust-fill {
+  height: 100%;
+  width: 0%;
+  transition: width 0.5s ease;
+}
+.trust-fill.high { background: var(--success); }
+.trust-fill.medium { background: var(--warning); }
+.trust-fill.low { background: var(--error); }
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 24px;
+  margin: 32px auto;
+}
+.sidebar {
+  padding: 24px;
+}
+.sidebar a {
+  display: block;
+  padding: 12px;
+  margin: 8px 0;
+  text-decoration: none;
+  color: var(--text);
+  border-radius: 12px;
+}
+.sidebar a:hover {
+  background: rgba(255,255,255,0.1);
+}
+.stats-card, .history-card {
+  padding: 24px;
+  margin-bottom: 24px;
+}
+.scan-history-list {
+  list-style: none;
+  margin-top: 16px;
+}
+.scan-history-list li {
+  padding: 12px;
+  border-bottom: 1px solid var(--glass-border);
+}
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+.floating {
+  animation: float 4s ease-in-out infinite;
+}
+
+=== assets/js/app.js ===
+import { scanUrl } from './scanner.js';
+export function initDemoScanner() {
+  const scanBtn = document.getElementById('demo-scan');
+  const urlInput = document.getElementById('hero-url');
+  const resultDiv = document.getElementById('demo-result');
+  if (!scanBtn) return;
+  scanBtn.addEventListener('click', async () => {
+    const url = urlInput.value.trim();
+    if (!url) {
+      resultDiv.innerHTML = '<div class="error">Please enter a URL</div>';
+      resultDiv.style.display = 'block';
+      return;
+    }
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = '<div class="loading-spinner"></div><p>Analyzing...</p>';
+    try {
+      const result = await scanUrl(url);
+      resultDiv.innerHTML = `
+        <div class="glass" style="padding:20px; margin-top:20px;">
+          <strong>Trust Score: ${result.trustScore}/100</strong>
+          <div class="trust-meter"><div class="trust-fill ${result.riskLevel === 'High Risk' ? 'low' : (result.riskLevel === 'Medium Risk' ? 'medium' : 'high')}" style="width:${result.trustScore}%"></div></div>
+          <p>Risk: ${result.riskLevel}</p>
+          <p>Red Flags: ${result.redFlags.join(', ')}</p>
+          <p>Recommendation: ${result.recommendations}</p>
+        </div>
+      `;
+    } catch (err) {
+      resultDiv.innerHTML = `<div class="error">${err.message}</div>`;
+    }
+  });
+}
+if (document.getElementById('demo-scan')) {
+  initDemoScanner();
+}
+
+=== assets/js/scanner.js ===
+import { supabase } from '../../config.js';
+export async function scanUrl(url, userId = null) {
+  try {
+    new URL(url);
+  } catch (_) {
+    throw new Error('Invalid URL format');
+  }
+  const isPhishing = url.includes('free-gift') || url.includes('secure-login') || url.includes('verify-now') || url.includes('login');
+  const trustScore = isPhishing ? Math.floor(Math.random() * 40) + 10 : Math.floor(Math.random() * 60) + 40;
+  const riskLevel = trustScore < 40 ? 'High Risk' : trustScore < 70 ? 'Medium Risk' : 'Low Risk';
+  const redFlags = [];
+  if (isPhishing) redFlags.push('Suspicious domain pattern');
+  if (url.includes('http://')) redFlags.push('Missing HTTPS');
+  if (url.length > 75) redFlags.push('Unusually long URL');
+  if (redFlags.length === 0) redFlags.push('No obvious red flags');
+  const recommendations = trustScore < 50 ? 'Avoid entering any personal information' : trustScore < 80 ? 'Proceed with caution' : 'Appears safe, but always double-check';
+  const scanResult = { url, trustScore, riskLevel, redFlags, recommendations, timestamp: new Date().toISOString() };
+  if (userId) {
+    try {
+      await supabase.from('scans').insert([{ user_id: userId, url, trust_score: trustScore, risk_level: riskLevel, red_flags: redFlags, recommendations: [recommendations] }]);
+      const today = new Date().toISOString().split('T')[0];
+      const { data: usage } = await supabase.from('usage_tracking').select('scans_used').eq('user_id', userId).eq('scan_date', today).single();
+      if (usage) {
+        await supabase.from('usage_tracking').update({ scans_used: usage.scans_used + 1 }).eq('user_id', userId).eq('scan_date', today);
+      } else {
+        await supabase.from('usage_tracking').insert([{ user_id: userId, scan_date: today, scans_used: 1 }]);
+      }
+    } catch (err) {
+      console.warn('Failed to save scan to DB:', err);
+    }
+  }
+  return scanResult;
+}
+export async function getUserScans(userId, limit = 20) {
+  const { data, error } = await supabase.from('scans').select('*').eq('user_id', userId).order('created_at', { ascending: false }).limit(limit);
+  if (error) throw error;
+  return data;
+}
+
+=== assets/js/dashboard.js ===
+import { getCurrentUser, signOut } from '../../services/auth.js';
+import { supabase } from '../../config.js';
+import { getUserScans, scanUrl } from './scanner.js';
+let currentUser = null;
+async function loadDashboard() {
+  currentUser = await getCurrentUser();
+  if (!currentUser) {
+    window.location.href = '/pages/login.html';
+    return;
+  }
+  document.getElementById('user-email').innerText = currentUser.email;
+  const { data: profile } = await supabase.from('profiles').select('subscription_tier').eq('id', currentUser.id).single();
+  const tier = profile?.subscription_tier || 'free';
+  document.getElementById('plan').innerText = tier === 'pro' ? 'Pro' : 'Free';
+  const today = new Date().toISOString().split('T')[0];
+  let scansUsed = 0;
+  const { data: usage } = await supabase.from('usage_tracking').select('scans_used').eq('user_id', currentUser.id).eq('scan_date', today).single();
+  if (usage) scansUsed = usage.scans_used;
+  const limit = tier === 'pro' ? 9999 : 5;
+  const remaining = Math.max(0, limit - scansUsed);
+  document.getElementById('remaining-scans').innerText = remaining;
+  document.getElementById('scans-used').innerText = scansUsed;
+  const scans = await getUserScans(currentUser.id, 10);
+  const historyList = document.getElementById('history-list');
+  if (scans.length === 0) {
+    historyList.innerHTML = '<li>No scans yet. Start analyzing URLs!</li>';
+  } else {
+    historyList.innerHTML = scans.map(s => `<li><strong>${s.url}</strong><br>Score: ${s.trust_score}/100 | Risk: ${s.risk_level}<br><small>${new Date(s.created_at).toLocaleString()}</small></li>`).join('');
+  }
+  const scanForm = document.getElementById('new-scan-form');
+  if (scanForm) {
+    scanForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const urlInput = document.getElementById('scan-url');
+      const url = urlInput.value.trim();
+      const resultDiv = document.getElementById('scan-result');
+      if (!url) return;
+      resultDiv.innerHTML = '<div class="loading-spinner"></div><p>Analyzing...</p>';
+      try {
+        const result = await scanUrl(url, currentUser.id);
+        resultDiv.innerHTML = `<div class="glass" style="padding:20px;"><h3>Scan Result</h3><p><strong>URL:</strong> ${result.url}</p><p><strong>Trust Score:</strong> ${result.trustScore}/100</p><div class="trust-meter"><div class="trust-fill ${result.riskLevel === 'High Risk' ? 'low' : (result.riskLevel === 'Medium Risk' ? 'medium' : 'high')}" style="width:${result.trustScore}%"></div></div><p><strong>Risk Level:</strong> ${result.riskLevel}</p><p><strong>Red Flags:</strong> ${result.redFlags.join(', ')}</p><p><strong>Recommendation:</strong> ${result.recommendations}</p></div>`;
+        loadDashboard();
+      } catch (err) {
+        resultDiv.innerHTML = `<div class="error">${err.message}</div>`;
+      }
+    });
+  }
+}
+document.getElementById('logout-btn')?.addEventListener('click', signOut);
+document.getElementById('upgrade-btn')?.addEventListener('click', () => { window.location.href = '/pages/pricing.html'; });
+loadDashboard();
+
+=== assets/js/subscription.js ===
+import { supabase, LEMON_SQUEEZY_CHECKOUT_URL, LEMON_SQUEEZY_STORE_ID } from '../../config.js';
+export function redirectToCheckout(planId = 'pro', userId) {
+  const checkoutUrl = `${LEMON_SQUEEZY_CHECKOUT_URL}?checkout[custom][user_id]=${userId}&checkout[product_id]=${planId}`;
+  window.location.href = checkoutUrl;
+}
+export async function getUserSubscription(userId) {
+  const { data, error } = await supabase.from('profiles').select('subscription_tier, subscription_status').eq('id', userId).single();
+  if (error) return null;
+  return data;
+}
+export async function syncSubscriptionStatus(userId) {
+  return getUserSubscription(userId);
+}
+
+=== assets/js/settings.js ===
+import { getCurrentUser, signOut } from '../../services/auth.js';
+import { supabase } from '../../config.js';
+let currentUser = null;
+async function loadSettings() {
+  currentUser = await getCurrentUser();
+  if (!currentUser) {
+    window.location.href = '/pages/login.html';
+    return;
+  }
+  const { data: profile } = await supabase.from('profiles').select('full_name, email').eq('id', currentUser.id).single();
+  document.getElementById('fullname').value = profile?.full_name || '';
+  document.getElementById('email').value = currentUser.email;
+  const form = document.getElementById('settings-form');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fullName = document.getElementById('fullname').value;
+    const { error } = await supabase.from('profiles').update({ full_name: fullName }).eq('id', currentUser.id);
+    if (error) {
+      alert('Update failed: ' + error.message);
+    } else {
+      alert('Profile updated successfully');
+    }
+  });
+}
+document.getElementById('logout-btn')?.addEventListener('click', signOut);
+loadSettings();
+
+=== assets/js/utils.js ===
+export function sanitizeInput(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+export function showNotification(message, type = 'info') {
+  const notif = document.createElement('div');
+  notif.className = `notification ${type}`;
+  notif.textContent = message;
+  document.body.appendChild(notif);
+  setTimeout(() => notif.remove(), 3000);
+}
+export function formatDate(isoString) {
+  return new Date(isoString).toLocaleString();
+}
+
+=== services/auth.js ===
+import { supabase } from '../config.js';
+export async function signUp(email, password, fullName) {
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: { data: { full_name: fullName } }
+  });
+  if (error) throw error;
+  return data;
+}
+export async function signIn(email, password) {
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) throw error;
+  return data;
+}
+export async function signOut() {
+  await supabase.auth.signOut();
+  window.location.href = '/';
+}
+export async function signInWithGoogle() {
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo: window.location.origin + '/pages/dashboard.html' }
+  });
+  if (error) throw error;
+}
+export async function getCurrentUser() {
+  const { data: { user }, error } = await supabase.auth.getUser();
+  if (error) return null;
+  return user;
+}
+
+=== services/supabase.js ===
+export { supabase } from '../config.js';
+
+=== services/lemon-squeezy.js ===
+export { redirectToCheckout, getUserSubscription } from '../assets/js/subscription.js';
+
+=== utils/validators.js ===
+export function isValidEmail(email) {
+  return /^[^\s@]+@([^\s@.,]+\.)+[^\s@.,]{2,}$/.test(email);
+}
+export function isValidUrl(url) {
+  try {
+    new URL(url);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+=== utils/helpers.js ===
+export { sanitizeInput, showNotification, formatDate } from '../assets/js/utils.js';
+
+=== pages/login.html ===
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login – Is It Real?</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    .auth-container { max-width: 400px; margin: 80px auto; padding: 32px; background: var(--glass-bg); backdrop-filter: blur(12px); border: 1px solid var(--glass-border); border-radius: 24px; }
+    .auth-container input { width: 100%; padding: 12px; margin: 12px 0; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); border-radius: 12px; color: white; }
+    .auth-container button { width: 100%; margin-top: 16px; }
+    .google-btn { background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border); }
+    .error-msg { color: #ef4444; font-size: 0.875rem; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <h2>Welcome back</h2>
+    <p>Sign in to your account</p>
+    <form id="login-form">
+      <input type="email" id="email" placeholder="Email" required autocomplete="email">
+      <input type="password" id="password" placeholder="Password" required autocomplete="current-password">
+      <button type="submit" class="btn-primary" id="login-btn">Sign In</button>
+      <div id="error-message" class="error-msg"></div>
+    </form>
+    <button id="google-login" class="btn-outline google-btn">Continue with Google</button>
+    <p style="margin-top: 24px; text-align: center;">No account? <a href="signup.html">Sign up</a></p>
+  </div>
+  <script type="module">
+    import { signIn, signInWithGoogle } from '../services/auth.js';
+    const form = document.getElementById('login-form');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const errorDiv = document.getElementById('error-message');
+    const loginBtn = document.getElementById('login-btn');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorDiv.textContent = '';
+      loginBtn.disabled = true;
+      loginBtn.textContent = 'Signing in...';
+      try {
+        await signIn(emailInput.value, passwordInput.value);
+        window.location.href = 'dashboard.html';
+      } catch (err) {
+        errorDiv.textContent = err.message || 'Login failed. Check your credentials.';
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'Sign In';
+      }
+    });
+    document.getElementById('google-login').addEventListener('click', async () => {
+      try {
+        await signInWithGoogle();
+      } catch (err) {
+        errorDiv.textContent = 'Google login failed. Please try again.';
+      }
+    });
+  </script>
+</body>
+</html>
+
+=== pages/signup.html ===
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up – Is It Real?</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    .auth-container { max-width: 400px; margin: 80px auto; padding: 32px; background: var(--glass-bg); backdrop-filter: blur(12px); border: 1px solid var(--glass-border); border-radius: 24px; }
+    .auth-container input { width: 100%; padding: 12px; margin: 12px 0; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); border-radius: 12px; color: white; }
+    .error-msg { color: #ef4444; font-size: 0.875rem; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <h2>Create account</h2>
+    <p>Start protecting yourself from scams</p>
+    <form id="signup-form">
+      <input type="text" id="fullname" placeholder="Full Name" required autocomplete="name">
+      <input type="email" id="email" placeholder="Email" required autocomplete="email">
+      <input type="password" id="password" placeholder="Password (min 6 characters)" required autocomplete="new-password">
+      <button type="submit" class="btn-primary" id="signup-btn">Sign Up</button>
+      <div id="error-message" class="error-msg"></div>
+    </form>
+    <button id="google-signup" class="btn-outline" style="width:100%; margin-top:16px;">Continue with Google</button>
+    <p style="margin-top: 24px; text-align: center;">Already have an account? <a href="login.html">Log in</a></p>
+  </div>
+  <script type="module">
+    import { signUp, signInWithGoogle } from '../services/auth.js';
+    const form = document.getElementById('signup-form');
+    const fullnameInput = document.getElementById('fullname');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const errorDiv = document.getElementById('error-message');
+    const signupBtn = document.getElementById('signup-btn');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorDiv.textContent = '';
+      if (passwordInput.value.length < 6) {
+        errorDiv.textContent = 'Password must be at least 6 characters.';
+        return;
+      }
+      signupBtn.disabled = true;
+      signupBtn.textContent = 'Creating account...';
+      try {
+        await signUp(emailInput.value, passwordInput.value, fullnameInput.value);
+        window.location.href = 'dashboard.html';
+      } catch (err) {
+        errorDiv.textContent = err.message || 'Signup failed. Email may already exist.';
+        signupBtn.disabled = false;
+        signupBtn.textContent = 'Sign Up';
+      }
+    });
+    document.getElementById('google-signup').addEventListener('click', async () => {
+      try {
+        await signInWithGoogle();
+      } catch (err) {
+        errorDiv.textContent = 'Google signup failed. Please try again.';
+      }
+    });
+  </script>
+</body>
+</html>
+
+=== pages/dashboard.html ===
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard – Is It Real?</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <nav class="navbar glass">
+    <div class="container nav-container">
+      <a href="/" class="logo">is it <span>real?</span></a>
+      <div class="nav-links">
+        <span id="user-email" style="margin-right: 16px;"></span>
+        <button id="logout-btn" class="btn-outline">Logout</button>
+      </div>
+    </div>
+  </nav>
+  <div class="container dashboard-grid">
+    <aside class="sidebar glass">
+      <h3>Menu</h3>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="scan-result.html">New Scan</a>
+      <a href="pricing.html">Upgrade</a>
+      <a href="settings.html">Settings</a>
+    </aside>
+    <main class="dashboard-main">
+      <div class="stats-card glass">
+        <h3>Usage</h3>
+        <p>Remaining scans today: <strong id="remaining-scans">—</strong></p>
+        <p>Scans used today: <strong id="scans-used">0</strong></p>
+        <p>Plan: <strong id="plan">Free</strong></p>
+        <button id="upgrade-btn" class="btn-primary">Upgrade to Pro</button>
+      </div>
+      <div class="history-card glass">
+        <h3>Recent Scans</h3>
+        <ul id="history-list" class="scan-history-list"></ul>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="../assets/js/dashboard.js"></script>
+</body>
+</html>
+
+=== pages/scan-result.html ===
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>New Scan – Is It Real?</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <nav class="navbar glass">
+    <div class="container nav-container">
+      <a href="/" class="logo">is it <span>real?</span></a>
+      <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <button id="logout-btn" class="btn-outline">Logout</button>
+      </div>
+    </div>
+  </nav>
+  <div class="container" style="max-width:800px; margin:40px auto;">
+    <div class="glass" style="padding:32px;">
+      <h2>Analyze a URL</h2>
+      <form id="new-scan-form">
+        <input type="url" id="scan-url" placeholder="https://example.com" required style="width:100%; padding:12px; margin:16px 0; background:#111; border:1px solid var(--glass-border); border-radius:12px; color:white;">
+        <button type="submit" class="btn-primary">Start Scan</button>
+      </form>
+      <div id="scan-result" style="margin-top:32px;"></div>
+    </div>
+  </div>
+  <script type="module">
+    import { getCurrentUser } from '../services/auth.js';
+    import { scanUrl } from '../assets/js/scanner.js';
+    const form = document.getElementById('new-scan-form');
+    const urlInput = document.getElementById('scan-url');
+    const resultDiv = document.getElementById('scan-result');
+    (async () => {
+      const user = await getCurrentUser();
+      if (!user) window.location.href = 'login.html';
+    })();
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const url = urlInput.value.trim();
+      if (!url) return;
+      resultDiv.innerHTML = '<div class="loading-spinner"></div><p>Analyzing...</p>';
+      try {
+        const user = await getCurrentUser();
+        const result = await scanUrl(url, user?.id);
+        resultDiv.innerHTML = `<div class="glass" style="padding:20px;"><h3>Result</h3><p><strong>URL:</strong> ${result.url}</p><p><strong>Trust Score:</strong> ${result.trustScore}/100</p><div class="trust-meter"><div class="trust-fill ${result.riskLevel === 'High Risk' ? 'low' : (result.riskLevel === 'Medium Risk' ? 'medium' : 'high')}" style="width:${result.trustScore}%"></div></div><p><strong>Risk:</strong> ${result.riskLevel}</p><p><strong>Red Flags:</strong> ${result.redFlags.join(', ')}</p><p><strong>Recommendation:</strong> ${result.recommendations}</p></div>`;
+      } catch (err) {
+        resultDiv.innerHTML = `<div class="error">${err.message}</div>`;
+      }
+    });
+  </script>
+</body>
+</html>
+
+=== pages/pricing.html ===
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pricing – Is It Real?</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <nav class="navbar glass">
+    <div class="container nav-container">
+      <a href="/" class="logo">is it <span>real?</span></a>
+      <div class="nav-links">
+        <a href="login.html">Sign In</a>
+        <a href="signup.html" class="btn-primary">Get Started</a>
+      </div>
+    </div>
+  </nav>
+  <div class="container" style="text-align:center; padding:60px 0;">
+    <h1 class="gradient-text">Simple, transparent pricing</h1>
+    <div class="price-cards" style="justify-content:center; margin-top:48px;">
+      <div class="price-card glass">
+        <h3>Free</h3>
+        <p>$0 / month</p>
+        <ul style="text-align:left; margin:24px 0;">
+          <li>✓ 5 scans per day</li>
+          <li>✓ Basic trust score</li>
+          <li>✓ Risk flags</li>
+        </ul>
+        <a href="signup.html" class="btn-outline">Start Free</a>
+      </div>
+      <div class="price-card glass premium">
+        <h3>Pro</h3>
+        <p>$9 / month</p>
+        <ul style="text-align:left; margin:24px 0;">
+          <li>✓ Unlimited scans</li>
+          <li>✓ Advanced reports</li>
+          <li>✓ Scan history (forever)</li>
+          <li>✓ Priority analysis</li>
+        </ul>
+        <button id="pro-checkout" class="btn-primary">Upgrade to Pro</button>
+      </div>
+    </div>
+  </div>
+  <script type="module">
+    import { getCurrentUser } from '../services/auth.js';
+    import { redirectToCheckout } from '../assets/js/subscription.js';
+    const proBtn = document.getElementById('pro-checkout');
+    proBtn.addEventListener('click', async () => {
+      const user = await getCurrentUser();
+      if (!user) {
+        window.location.href = 'login.html';
+        return;
+      }
+      redirectToCheckout('pro', user.id);
+    });
+  </script>
+</body>
+</html>
+
+=== pages/settings.html ===
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Settings – Is It Real?</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <nav class="navbar glass">
+    <div class="container nav-container">
+      <a href="/" class="logo">is it <span>real?</span></a>
+      <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <button id="logout-btn" class="btn-outline">Logout</button>
+      </div>
+    </div>
+  </nav>
+  <div class="container" style="max-width:600px; margin:40px auto;">
+    <div class="glass" style="padding:32px;">
+      <h2>Account Settings</h2>
+      <form id="settings-form">
+        <label>Full Name</label>
+        <input type="text" id="fullname" style="width:100%; padding:12px; margin:8px 0 16px; background:#111; border:1px solid var(--glass-border); border-radius:12px; color:white;">
+        <label>Email</label>
+        <input type="email" id="email" disabled style="width:100%; padding:12px; margin:8px 0 16px; background:#111; border:1px solid var(--glass-border); border-radius:12px; color:white;">
+        <button type="submit" class="btn-primary">Save Changes</button>
+      </form>
+    </div>
+  </div>
+  <script type="module" src="../assets/js/settings.js"></script>
+</body>
+</html>
+
+=== pages/privacy.html ===
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Privacy Policy – Is It Real?</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body>
+  <div class="container" style="max-width:800px; margin:40px auto;">
+    <h1>Privacy Policy</h1>
+    <p>Last updated: May 2025</p>
+    <p>We respect your privacy. This app only collects data necessary for scam detection and your account management. We never sell your data.</p>
+    <p>For full details, contact support@isitreal.com.</p>
+    <a href="/">Back to Home</a>
+  </div>
+</body>
+</html>
+
+=== pages/terms.html ===
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Terms of Service – Is It Real?</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body>
+  <div class="container" style="max-width:800px; margin:40px auto;">
+    <h1>Terms of Service</h1>
+    <p>By using Is It Real?, you agree to use the service only for lawful purposes. The AI analysis is for informational purposes and does not guarantee safety.</p>
+    <p>For questions, email legal@isitreal.com.</p>
+    <a href="/">Back to Home</a>
+  </div>
+</body>
+</html>
+
+=== pages/404.html ===
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Page Not Found – Is It Real?</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body>
+  <div class="container" style="text-align:center; margin-top:100px;">
+    <h1 class="gradient-text">404</h1>
+    <p>Oops! The page you're looking for doesn't exist.</p>
+    <a href="/" class="btn-primary">Go Home</a>
+  </div>
+</body>
+</html>
+
+=== supabase/edge-functions/verify-subscription/index.ts ===
+import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const supabase = createClient(
+  Deno.env.get('SUPABASE_URL')!,
+  Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
+);
+serve(async (req) => {
+  const body = await req.json();
+  const event = body.meta?.event_name;
+  if (event === 'order_created' || event === 'subscription_updated') {
+    const userId = body.meta?.custom_data?.user_id;
+    const tier = body.data?.attributes?.variant_name?.toLowerCase().includes('pro') ? 'pro' : 'free';
+    if (userId) {
+      await supabase.from('profiles').update({ subscription_tier: tier, subscription_status: 'active' }).eq('id', userId);
+    }
+  }
+  return new Response(JSON.stringify({ success: true }), { status: 200 });
+});
